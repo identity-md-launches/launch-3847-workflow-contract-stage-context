@@ -1,0 +1,25 @@
+{
+  "kind": "evm_project",
+  "token": {
+    "contract": "LaunchToken",
+    "name": "Personal Superposition Token",
+    "symbol": "P$T",
+    "decimals": 18
+  },
+  "contracts": [
+    {
+      "contract": "PersonalSuperpositionToken",
+      "constructorArgs": [
+        "$owner",
+        "0x994fd80a624ff4d46c9f1ef16a202ca22b935a087f9ec448b405507c4588efdc"
+      ]
+    }
+  ],
+  "pool": {
+    "pairedCurrency": "0x0000000000000000000000000000000000000000",
+    "fee": 12500,
+    "tickSpacing": 60,
+    "initialPrice": "79228162514264337593543950336"
+  },
+  "notes": "LaunchToken is the P$T ERC-20. PersonalSuperpositionToken holds 3,000 PLACE NFTs for claims. The launch owner is the immutable treasury and the sole address on the Sepolia allowlist. The collection grants no administrative powers."
+}
