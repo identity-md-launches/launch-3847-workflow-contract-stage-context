@@ -1,0 +1,179 @@
+$ export FOUNDRY_FUZZ_SEED=0x6472f7be1ce3198dc1c7748fd21a5036180465e3ea91941fea803e3649fdc3e0
+$ forge test -vv
+No files changed, compilation skipped
+
+Ran 8 tests for test/Payments.t.sol:PaymentsTest
+[PASS] testFuzz_paidTransfersConserveAllWei(uint128,uint8) (runs: 256, μ: 124731, ~: 124495)
+[PASS] testFuzz_royaltyRoundsDownAcrossUint256(uint256) (runs: 256, μ: 6268, ~: 6268)
+[PASS] test_maxPriceRoyalty() (gas: 5992)
+[PASS] test_rejectingSellerRollsBackTitheAndApprovalButCanTransferForFree() (gas: 436183)
+[PASS] test_rejectingTreasuryOnlyBlocksNonzeroTithes() (gas: 2239180)
+[PASS] test_titheAndRoyaltyAcrossAllThreeTransfersAtRequiredBoundaries() (gas: 3940052)
+[PASS] test_treasuryAndReceiverCannotReenterAsNewOwner() (gas: 2450864)
+[PASS] test_treasuryIsAlsoSellerOnInitialSale() (gas: 2014874)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 21.14ms (20.51ms CPU time)
+
+Ran 13 tests for test/Adversarial.t.sol:AdversarialTest
+[PASS] testFuzz_unlistedCallerNeverClaims(uint160,bytes32[],uint256) (runs: 1000, μ: 1846190, ~: 1817045)
+[PASS] test_approvedAccountCannotApproveAnotherNorMoveASecondPlace() (gas: 2271339)
+[PASS] test_claimDuringSettlementKeepsBothOperationsWhole() (gas: 2998331)
+[PASS] test_contractWithoutReceiverCanClaimAndTakePlainTransfersOnly() (gas: 2233003)
+[PASS] test_forcedEtherIsNotPartOfASale() (gas: 1985078)
+[PASS] test_listedCallerNeedsItsExactProof() (gas: 2012408)
+[PASS] test_lockIsReleasedAfterAFailedTransfer() (gas: 2244706)
+[PASS] test_operatorRightsFollowTheHolder() (gas: 2307379)
+[PASS] test_paidSafeTransferOrderOfEvents() (gas: 2572645)
+[PASS] test_paidSelfTransferPaysTheTitheAndReturnsTheRest() (gas: 1970109)
+[PASS] test_sellerCannotMoveAnotherPlaceWhileBeingPaid() (gas: 3047767)
+[PASS] test_sellerCannotReapproveOrReclaimWhileBeingPaid() (gas: 5504748)
+[PASS] test_treasuryAndCollectionHaveNoTransferRights() (gas: 2129386)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 261.82ms (261.37ms CPU time)
+
+Ran 11 tests for test/Collection.t.sol:CollectionTest
+[PASS] test_deploysUnderGasCapWithOneConsecutiveTransfer() (gas: 1738625)
+Logs:
+  Collection CREATE gas: 1725680
+
+[PASS] test_interfaces() (gas: 39895)
+[PASS] test_invalidAndForeignProofsDoNotConsumeClaim() (gas: 229971)
+[PASS] test_invalidIdsAndZeroBalanceQueryRevert() (gas: 103477)
+[PASS] test_inventoryAndLaunchInputs() (gas: 23859243)
+[PASS] test_noAdminMintBurnOrUpgradeEntryPoints() (gas: 391191)
+[PASS] test_onlyClaimCanReleaseInventory() (gas: 84425)
+[PASS] test_rejectsEmptyDeploymentParameters() (gas: 213272)
+[PASS] test_rejectsEthOnClaimAndDirectDeposit() (gas: 76235)
+[PASS] test_replayRejectedBeforeAndAfterSale() (gas: 315309)
+[PASS] test_sepoliaClaimEmitsTransferClaimedAndMetadataUpdateWithoutTithe() (gas: 203630)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 14.90ms (14.67ms CPU time)
+
+Ran 3 tests for test/GeneratorVectors.t.sol:GeneratorVectorsTest
+[PASS] test_everyListedAccountClaimsWithItsGeneratedProof() (gas: 2762611)
+[PASS] test_noProofWorksForAnyOtherAccount() (gas: 3423714)
+[PASS] test_solidityTreeOfTheSuiteMatchesTheGenerator() (gas: 173954)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.75ms (1.64ms CPU time)
+
+Ran 6 tests for test/LaunchToken.t.sol:LaunchTokenTest
+[PASS] testFuzz_transfersConserveSupply(uint256) (runs: 256, μ: 133913, ~: 134103)
+[PASS] test_allowanceSpendingRevocationAndRollback() (gas: 253608)
+[PASS] test_deployerCannotMintOrAdminister() (gas: 55235)
+[PASS] test_factoryHoldsEntireSupplyAcrossProjectDeployment() (gas: 2233386)
+[PASS] test_transferZeroSelfAndFullSupply() (gas: 158209)
+[PASS] test_zeroDestinationAndZeroSpenderRevert() (gas: 57945)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 10.16ms (10.02ms CPU time)
+
+Ran 4 tests for test/Proofs.t.sol:ProofsTest
+[PASS] testFuzz_rejectsMutatedSibling(bytes32) (runs: 256, μ: 1766847, ~: 1766851)
+[PASS] test_fullInventoryStopsAt3000EvenWithAnotherValidProof() (gas: 464692231)
+[PASS] test_oddLeafPromotionAccountBindingAndLowestAvailableId() (gas: 2250274)
+[PASS] test_rejectsPaddedOrDoubleHashedLeaf() (gas: 3510598)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.42s (1.41s CPU time)
+
+Ran 9 tests for test/Surface.t.sol:SurfaceTest
+[PASS] testFuzz_supportsNoOtherInterface(bytes4) (runs: 256, μ: 9493, ~: 9493)
+[PASS] testFuzz_unknownSelectorsRevert(bytes4,bytes) (runs: 256, μ: 2225324, ~: 2225081)
+[PASS] test_collectionHasExactlyTheSpecifiedFunctions() (gas: 2315267)
+[PASS] test_constructorRefusesEtherAndItselfAsTreasury() (gas: 523639)
+[PASS] test_everyOtherWriteRefusesOneWei() (gas: 340640)
+[PASS] test_factoryGetsNoPlaceNorRole() (gas: 1878105)
+[PASS] test_launchTokenHasExactlyTheErc20Functions() (gas: 1014526)
+[PASS] test_runtimesCannotDelegateDestroyOrDeploy() (gas: 7690964)
+[PASS] test_supportsOnlyTheFiveInterfaces() (gas: 45049)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 1.14s (1.14s CPU time)
+
+Ran 7 tests for test/Transfers.t.sol:TransfersTest
+[PASS] test_noBurnOrReturnToUnclaimableCustody() (gas: 113101)
+[PASS] test_operatorApprovalAndRevocation() (gas: 385312)
+[PASS] test_safeTransferForwardsDataAndOperatorAfterUpdatingState() (gas: 719898)
+[PASS] test_shortSafeTransferForwardsEmptyBytes() (gas: 581218)
+[PASS] test_tokenApprovalRevokeAndClearOnSelfTransfer() (gas: 260357)
+[PASS] test_unauthorizedTransferApprovalAndIncorrectFromRevert() (gas: 201804)
+[PASS] test_unsafeRecipientRevertsOwnershipApprovalAndPayments() (gas: 435522)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 983.26µs (619.47µs CPU time)
+
+Ran 7 tests for test/WalletGas.t.sol:PlacesWalletGasTest
+[PASS] testFuzz_paidTransferIsAllOrNothingAtAnyGas(uint256) (runs: 1000, μ: 302976, ~: 297976)
+[PASS] test_claim() (gas: 3584980)
+[PASS] test_launchTokenTransfer() (gas: 1569533)
+[PASS] test_paidSafeTransferFrom() (gas: 4734163)
+[PASS] test_paidSafeTransferFromWithData() (gas: 5247478)
+[PASS] test_paidTransferFrom() (gas: 6465298)
+[PASS] test_refusedPaymentFailsHoweverMuchGasIsSent() (gas: 2137474)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 89.09ms (88.80ms CPU time)
+
+Ran 3 tests for test/Metadata.t.sol:MetadataTest
+[PASS] test_claimChangesBindingOnceAndTransferPreservesExactBytes() (gas: 740539)
+[PASS] test_digitOrderAndTileWrap() (gas: 141567)
+[PASS] test_tileFamilyTransitionAndBase64Padding() (gas: 167423)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.92ms (1.72ms CPU time)
+
+Ran 8 tests for test/MetadataProperties.t.sol:MetadataPropertiesTest
+[PASS] testFuzz_boundKeyIsTheClaimant(uint160) (runs: 256, μ: 2212247, ~: 2212053)
+[PASS] testFuzz_idsOutsideTheCollectionRevertInEveryView(uint256) (runs: 256, μ: 70421, ~: 70369)
+[PASS] test_boundKeyKeepsLeadingZerosAndFullWidth() (gas: 6632235)
+[PASS] test_firstIdsOutsideTheCollectionRevert() (gas: 207829)
+[PASS] test_places1501To2250() (gas: 226300274)
+[PASS] test_places1To750() (gas: 222949846)
+[PASS] test_places2251To3000() (gas: 227240043)
+[PASS] test_places751To1500() (gas: 225574997)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 2.78s (2.78s CPU time)
+
+Ran 2 tests for test/LaunchTokenInvariants.t.sol:LaunchTokenInvariantsTest
+[PASS] invariant_ledgerMatchesFixedSupply() (runs: 256, calls: 25600, reverts: 0)
+
+╭--------------------+--------------+-------+---------+----------╮
+| Contract           | Selector     | Calls | Reverts | Discards |
++================================================================+
+| LaunchTokenHandler | approve      | 8603  | 0       | 0        |
+|--------------------+--------------+-------+---------+----------|
+| LaunchTokenHandler | transfer     | 8524  | 0       | 0        |
+|--------------------+--------------+-------+---------+----------|
+| LaunchTokenHandler | transferFrom | 8473  | 0       | 0        |
+╰--------------------+--------------+-------+---------+----------╯
+
+[PASS] test_handlerMovesAndRefuses() (gas: 19350900)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 15.14s (15.15s CPU time)
+
+Ran 2 tests for test/PlacesInvariants.t.sol:PlacesInvariantsTest
+[PASS]
+PlacesInvariantsTest invariants:
+[PASS] invariant_claimsArePermanent
+[PASS] invariant_etherIsConserved
+[PASS] invariant_onlyAuthorisedCallsSucceed
+[PASS] invariant_ownershipMatchesBalances
+ PlacesInvariantsTest invariants (runs: 256, calls: 25600, reverts: 0)
+
+╭---------------+-------------+-------+---------+----------╮
+| Contract      | Selector    | Calls | Reverts | Discards |
++==========================================================+
+| PlacesHandler | approve     | 4214  | 0       | 0        |
+|---------------+-------------+-------+---------+----------|
+| PlacesHandler | claim       | 4337  | 0       | 0        |
+|---------------+-------------+-------+---------+----------|
+| PlacesHandler | forceEther  | 4134  | 0       | 0        |
+|---------------+-------------+-------+---------+----------|
+| PlacesHandler | sendEther   | 4250  | 0       | 0        |
+|---------------+-------------+-------+---------+----------|
+| PlacesHandler | setOperator | 4328  | 0       | 0        |
+|---------------+-------------+-------+---------+----------|
+| PlacesHandler | transfer    | 4337  | 0       | 0        |
+╰---------------+-------------+-------+---------+----------╯
+
+[PASS] test_handlerReachesEveryOutcome() (gas: 116412411)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 30.38s (30.47s CPU time)
+
+Ran 13 test suites in 30.41s (51.26s CPU time): 83 tests passed, 0 failed, 0 skipped (83 total tests)
+
+$ node --test --test-reporter=spec test/Tooling.test.mjs
+✔ Sepolia file, CLI, single leaf and empty proof agree with cast (73.709313ms)
+✔ unsorted inputs, mixed case and duplicates yield ordered proofs with odd nodes promoted twice (130.266878ms)
+✔ generator rejects empty input, malformed addresses and invalid siblings (0.734004ms)
+✔ PLACE ABI has exactly the intended selectors, no admin or fallback, and three payable transfers (1.133607ms)
+✔ launch token ABI matches the build and exposes only ERC-20 functions (0.417518ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.791021
